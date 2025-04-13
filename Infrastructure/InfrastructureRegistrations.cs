@@ -12,5 +12,10 @@ public static class InfrastructureRegistrations
     public static IServiceCollection AddStockContext(this IServiceCollection services, string connectionString)
         => services.AddDbContext<AppDbContext>(o => o.UseSqlServer(connectionString));
 
+    public static IServiceCollection AddUnitOfWork( this IServiceCollection services)
+    {
+        services.AddScoped<IUnitOfWork,UnitOfWork>();
+        return services;
+    }
     
 }
