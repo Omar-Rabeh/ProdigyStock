@@ -7,9 +7,9 @@ using Services.Exceptions;
 using Services.Mapping;
 using Shared.Contracts.Company;
 
-namespace Services.ServicesImplementations.CompaniesImplementations;
+namespace Services.ServiceImplementations.CompanyServices;
 
-public class CompaniesServices<TRequest, TResponse>(IUnitOfWork unitOfWork) : IGenericServices<TRequest, TResponse>
+public class CompanyService<TRequest, TResponse>(IUnitOfWork unitOfWork) : IGenericServices<TRequest, TResponse>
 {
     private readonly IUnitOfWork _unitOfWork = unitOfWork;
     

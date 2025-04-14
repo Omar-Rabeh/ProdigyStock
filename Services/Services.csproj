@@ -7,7 +7,7 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <Folder Include="ServicesImplementations\CategoriesImplementations\" />
+      <Folder Include="ServiceImplementations\CategoryServices\" />
     </ItemGroup>
 
     <ItemGroup>
