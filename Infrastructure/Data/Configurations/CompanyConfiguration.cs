@@ -9,10 +9,11 @@ public class CompanyConfiguration : IEntityTypeConfiguration<Company>
     public void Configure(EntityTypeBuilder<Company> builder)
     {
         builder.ToTable("Companies");
-        builder.HasKey(x => x.Id);
+        builder.HasKey(x => x.CompanyId);
+        
         builder.Property(x => x.Id).ValueGeneratedOnAdd();
         
-        builder.HasIndex(p => p.CompanyId).IsUnique();
+        builder.HasIndex(p => p.Id).IsUnique();
         
         builder.Property(x => x.Name).HasMaxLength(30);
         

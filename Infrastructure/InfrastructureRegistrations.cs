@@ -13,9 +13,11 @@ public static class InfrastructureRegistrations
         => services.AddDbContext<AppDbContext>(o => o.UseSqlServer(connectionString));
 
     public static IServiceCollection AddUnitOfWork( this IServiceCollection services)
-    {
-        services.AddScoped<IUnitOfWork,UnitOfWork>();
-        return services;
-    }
+    =>  services.AddScoped<IUnitOfWork,UnitOfWork>();
+    
+    public static IServiceCollection AddCurrentCompanyService( this IServiceCollection services)
+        =>  services.AddScoped<ICurrentCompanyProvider, CurrentCompanyProvider>();
+
+    
     
 }

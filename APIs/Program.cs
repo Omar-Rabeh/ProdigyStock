@@ -18,6 +18,9 @@ public class Program
         
         builder.Services.AddOpenApi();
 
+        builder.Services.AddHttpContextAccessor()
+            .AddCurrentCompanyService();
+        
         builder.Services.AddStockContext(connectionString.Value!)
                         .AddUnitOfWork()
                         .AddServicesRegistrations();
