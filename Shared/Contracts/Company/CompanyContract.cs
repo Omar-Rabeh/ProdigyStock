@@ -2,7 +2,7 @@ namespace Shared.Contracts.Company;
 
 public class CompanyContract
 {
-    public Guid CompanyId { get; set; }
+    public string CompanyId { get; set; }
     public string Name { get; set; } = string.Empty;
     
     

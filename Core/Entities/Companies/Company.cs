@@ -8,7 +8,7 @@ namespace Core.Entities.Companies;
 
 public class Company : BaseEntity
 {
-    public Guid CompanyId { get; set; }
+    public string CompanyId { get; set; }
     public string Name { get; set; } = string.Empty;
 
     public ICollection<Category> Categories { get; set; } = new HashSet<Category>();
