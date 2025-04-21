@@ -9,7 +9,7 @@ using Shared.Contracts.Company;
 
 namespace Services.ServiceImplementations.CompanyServices;
 
-public class CompanyService<TRequest, TResponse>(IUnitOfWork unitOfWork) : IGenericServices<TRequest, TResponse>
+public class CompanyService<TRequest, TResponse>(IUnitOfWork unitOfWork) : IGenericServices<TRequest, TResponse,string>
 {
     private readonly IUnitOfWork _unitOfWork = unitOfWork;
     
@@ -23,9 +23,6 @@ public class CompanyService<TRequest, TResponse>(IUnitOfWork unitOfWork) : IGene
         
         
         var company = MapperHelper.ContractToDomain(operations!);
-
-        company.CompanyId = Guid.NewGuid();
-        
         await _unitOfWork.Repository<Company>().AddAsync(company);
 
        var result = await _unitOfWork.CompleteAsync();
@@ -50,7 +47,7 @@ public class CompanyService<TRequest, TResponse>(IUnitOfWork unitOfWork) : IGene
                 : new List<TResponse>().AsReadOnly();
     }
     
-    public async ValueTask<TResponse> ReadById(Guid contractId)
+    public async ValueTask<TResponse> ReadById(string contractId)
     {
         var company = await GetCompanyById(contractId);
         var data = MapperHelper.DomainToContract(company);
@@ -59,7 +56,7 @@ public class CompanyService<TRequest, TResponse>(IUnitOfWork unitOfWork) : IGene
 
     }
 
-    public async ValueTask Update(Guid contractId, TRequest contract)
+    public async ValueTask Update(string contractId, TRequest contract)
     {
         var company = await GetCompanyById(contractId);
         var operations = contract as CompanyOperationsContract;
@@ -75,7 +72,7 @@ public class CompanyService<TRequest, TResponse>(IUnitOfWork unitOfWork) : IGene
             throw new ResultException("Company is not Updated", "", 400);
     }
 
-    public async ValueTask Delete(Guid contractId)
+    public async ValueTask Delete(string contractId)
     {
         var company = await GetCompanyById(contractId);
         var companyRepository =  _unitOfWork.Repository<Company>();
@@ -86,7 +83,7 @@ public class CompanyService<TRequest, TResponse>(IUnitOfWork unitOfWork) : IGene
             throw new ResultException("Company is not Deleted", "", 400);
     }
 
-    private async  ValueTask<Company>  GetCompanyById(Guid companyId)
+    private async  ValueTask<Company>  GetCompanyById(string companyId)
     {
         var spec = new SingleCompanySpecification(companyId);
 

@@ -10,7 +10,7 @@ public class Companies(ServiceFactory<CompanyOperationsContract, CompanyContract
 
     [HttpPut(Routes.CompaniesRoutes.Update)]
     //[HttpPost]
-    public async Task<ActionResult> UpdateCompany([FromRoute] Guid companyId,[FromBody] CompanyOperationsContract parms)
+    public async Task<ActionResult> UpdateCompany([FromRoute] string companyId,[FromBody] CompanyOperationsContract parms)
     {
         var services = _serviceFactory.BuildCompanyServices();
         await services.Update(companyId , parms);

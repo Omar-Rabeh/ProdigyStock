@@ -10,7 +10,7 @@ public class Companies(ServiceFactory<CompanyOperationsContract,CompanyContract>
     
     [HttpGet(Routes.CompaniesRoutes.ReadById)]
    
-    public async Task<CompanyContract> GetCompany( Guid companyId)
+    public async Task<CompanyContract> GetCompany( string companyId)
     {
         var companyServices = _serviceFactory.BuildCompanyServices();
         var  result = await companyServices.ReadById(companyId);

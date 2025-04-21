@@ -1,8 +1,8 @@
 namespace Core.Interfaces.Services;
 
-public interface IReadGenericServices <TRequest,TResponse> :IGenericServices<TRequest,TResponse>
+public interface IReadGenericServices <TRequest,TResponse,TKey,TParentKey> :IGenericServices<TRequest,TResponse,TKey>
 {
-    ValueTask<IReadOnlyList<TResponse>> ReadByParentId(Guid parentContractId);
-    ValueTask<TResponse> ReadSingleByParentId(Guid contractId, Guid parentContractId);
-    ValueTask UpdateParentId(Guid contractId,Guid parentContractId);
+    ValueTask<IReadOnlyList<TResponse>> ReadByParentId(TParentKey parentContractId);
+    ValueTask<TResponse> ReadSingleByParentId(TKey contractId, TParentKey parentContractId);
+    ValueTask UpdateParentId(TKey contractId,TParentKey parentContractId);
 }

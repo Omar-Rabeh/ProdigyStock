@@ -8,7 +8,7 @@ public class ServiceFactory <TRequest, TResponse>(IUnitOfWork unitOfWork)
 {
     private IUnitOfWork _unitOfWork = unitOfWork;
     
-    public  IGenericServices<TRequest, TResponse> BuildCompanyServices()
+    public  IGenericServices<TRequest, TResponse,string> BuildCompanyServices()
         => new CompanyService<TRequest, TResponse>(_unitOfWork);
     
    

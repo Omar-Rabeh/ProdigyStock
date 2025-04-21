@@ -10,7 +10,7 @@ public class Companies(ServiceFactory<CompanyOperationsContract, CompanyContract
     private readonly ServiceFactory<CompanyOperationsContract, CompanyContract> _serviceFactory = serviceFactory;
 
     [HttpDelete(Routes.CompaniesRoutes.Delete)]
-    public async Task<ActionResult> DeleteCompany([FromRoute] Guid companyId)
+    public async Task<ActionResult> DeleteCompany([FromRoute] string companyId)
     {
         var services = _serviceFactory.BuildCompanyServices();
         await services.Delete(companyId );
