@@ -4,10 +4,11 @@ using Core.Entities.MasterProducts;
 using Core.Entities.OrderDetails;
 using Core.Entities.Transactions;
 using Core.Entities.VariantDimensions;
+using Core.Interfaces.Factories;
 
 namespace Core.Entities.Products;
 
-public class Product : BaseEntity
+public class Product : BaseEntity,ITenantEntity
 {
     public Guid ProductId     { get; set; }
     public string Name        { get; set; } = string.Empty;
@@ -28,7 +29,7 @@ public class Product : BaseEntity
     public int MasterProductId         { get; set; }
     public MasterProduct MasterProduct { get; set; }
 
-    public int CompanyId   { get; set; }
+    public string CompanyId   { get; set; }
     public Company Company { get; set; }
 
     public ICollection<VariantDimension> VariantDimensions { get; set; } = new HashSet<VariantDimension>();

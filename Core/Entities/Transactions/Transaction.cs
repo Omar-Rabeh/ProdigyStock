@@ -1,10 +1,11 @@
 using Core.Entities.Companies;
 using Core.Entities.Products;
 using Core.Entities.Warehouses;
+using Core.Interfaces.Factories;
 
 namespace Core.Entities.Transactions;
 
-public class Transaction : BaseEntity
+public class Transaction : BaseEntity,ITenantEntity
 {
     public Guid TransactionId { get; set; }
     public Guid EmployeeId { get; set; }
@@ -15,7 +16,7 @@ public class Transaction : BaseEntity
     public string Notes { get; set; } = string.Empty;
     
     // relations
-    public int CompanyId { get; set; }
+    public string CompanyId { get; set; }
     public Company Company { get; set; }
 
     public int ProductId { get; set; }

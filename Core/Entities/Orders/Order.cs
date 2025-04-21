@@ -1,9 +1,10 @@
 using Core.Entities.Companies;
 using Core.Entities.OrderDetails;
+using Core.Interfaces.Factories;
 
 namespace Core.Entities.Orders;
 
-public class Order : BaseEntity
+public class Order : BaseEntity,ITenantEntity
 {
     public Guid OrderId { get; set; }
     public Guid CustomerId { get; set; }
@@ -13,7 +14,7 @@ public class Order : BaseEntity
     public OrderStatus OrderStatus { get; set; } = OrderStatus.Pending;// need more
 
     public Company Company { get; set; }
-    public int CompanyId { get; set; }
+    public string CompanyId { get; set; }
 
     public ICollection<OrderDetail> OrderDetails { get; set; }= new HashSet<OrderDetail>();
 }

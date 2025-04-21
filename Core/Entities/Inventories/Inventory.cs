@@ -2,10 +2,11 @@ using System.Transactions;
 using Core.Entities.Companies;
 using Core.Entities.Products;
 using Core.Entities.Warehouses;
+using Core.Interfaces.Factories;
 
 namespace Core.Entities.Inventories;
 
-public class Inventory : BaseEntity
+public class Inventory : BaseEntity,ITenantEntity
 {
     public Guid InventoryId { get; set; }
     public decimal Quantity { get; set; }
@@ -16,7 +17,7 @@ public class Inventory : BaseEntity
     
     // Relations
     
-    public int CompanyId { get; set; }
+    public string CompanyId { get; set; }
     public Company Company { get; set; }
 
     public int ProductId { get; set; }

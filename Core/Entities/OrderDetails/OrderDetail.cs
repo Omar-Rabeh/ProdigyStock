@@ -1,17 +1,18 @@
 using Core.Entities.Companies;
 using Core.Entities.Orders;
 using Core.Entities.Products;
+using Core.Interfaces.Factories;
 
 namespace Core.Entities.OrderDetails;
 
-public class OrderDetail:BaseEntity
+public class OrderDetail:BaseEntity ,ITenantEntity
 {
     public Guid OrderDetailId { get; set; }
     public decimal Quantity { get; set; }
     public decimal UnitPrice { get; set; }
     public decimal TotalPrice { get; set; }
 
-    public int CompanyId { get; set; }
+    public string CompanyId { get; set; }
     public Company Company { get; set; }
 
     public int OrderId { get; set; }
