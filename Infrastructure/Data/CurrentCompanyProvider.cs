@@ -14,11 +14,11 @@ public class CurrentCompanyProvider : ICurrentCompanyProvider
     public string GetCurrentCompanyId()
     {
         var companyId = _httpContextAccessor.HttpContext?.User?.FindFirst("CompanyId")?.Value;
-        
+        /*
         if (string.IsNullOrEmpty(companyId))
         {
             throw new InvalidOperationException("CompanyId not found in user claims.");
-        }
+        } */
         return companyId;
     }
 }

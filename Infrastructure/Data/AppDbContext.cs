@@ -18,7 +18,7 @@ public class AppDbContext : DbContext
     {
         modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
 
-        modelBuilder.Entity<Category>().HasQueryFilter(c => c.CompanyId == _companyProvider.GetCurrentCompanyId());
+        modelBuilder.Entity<Category>().HasQueryFilter(c => c.CompanyId =="BRA" /*_companyProvider.GetCurrentCompanyId()*/);
         
         foreach (var relationship in modelBuilder.Model.GetEntityTypes()
                      .SelectMany(e => e.GetForeignKeys()))
@@ -36,9 +36,26 @@ public class AppDbContext : DbContext
 
         foreach (var entry in ChangeTracker.Entries<ITenantEntity>().Where(e => e.State == EntityState.Added))
         {
-            entry.Entity.CompanyId = currentCompanyId;
+            entry.Entity.CompanyId = "BRA"; //currentCompanyId;
         }
 
         return base.SaveChanges();
+    }
+    
+    public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+    {
+       // Console.WriteLine("SaveChangesAsync $$$$$$$$$$$$$$");
+        var currentCompanyId = _companyProvider.GetCurrentCompanyId();
+        if (string.IsNullOrEmpty(currentCompanyId))
+        {
+         //   throw new InvalidOperationException("No CompanyId provided for tenant-specific operation.");
+        }
+
+        foreach (var entry in ChangeTracker.Entries<ITenantEntity>().Where(e => e.State == EntityState.Added))
+        {
+            entry.Entity.CompanyId = "BRA"; //currentCompanyId;
+        }
+
+        return await base.SaveChangesAsync(cancellationToken);
     }
 }
