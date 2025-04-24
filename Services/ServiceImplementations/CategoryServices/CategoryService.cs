@@ -22,7 +22,6 @@ public class CategoryService<TRequest, TResponse>(IUnitOfWork unitOfWork) : IGen
                                 400);
         
         var category = MapperHelper.ContractToDomain(dataContract);
-        
         category.CategoryId = Guid.NewGuid();
         category.CreatedOn = DateTimeOffset.Now;
         
@@ -30,9 +29,7 @@ public class CategoryService<TRequest, TResponse>(IUnitOfWork unitOfWork) : IGen
         var result = await _unitOfWork.CompleteAsync();
         return result < 1 ? throw new ResultException("Company is not Created", "", 400)
             :contract;
-       // category.CategoryId
         
-       // throw new NotImplementedException();
     }
 
     public async ValueTask<IReadOnlyList<TResponse>> Read()
@@ -82,14 +79,14 @@ public class CategoryService<TRequest, TResponse>(IUnitOfWork unitOfWork) : IGen
             throw new ResultException("Category is not Deleted", "", 400);
     }
     
-    private async  ValueTask<Category>  GetCategoryById(Guid companyId)
+    private async  ValueTask<Category>  GetCategoryById(Guid categoryId)
     {
-        var spec = new SingleCategorySpecification(companyId);
+        var spec = new SingleCategorySpecification(categoryId);
 
         var category = await _unitOfWork.Repository<Category>().GetAsync(spec);
         
         if (category is null)
-            throw new ResultException("can't get Category Id",$"Not Found category Id with {companyId}",(int)HttpStatusCode.NotFound);
+            throw new ResultException("can't get Category Id",$"Not Found category Id with {categoryId}",(int)HttpStatusCode.NotFound);
         
         return category;
     }
