@@ -1,4 +1,5 @@
 using System.Reflection;
+using Core.Entities;
 using Core.Entities.Categories;
 using Core.Interfaces.Factories;
 using Microsoft.EntityFrameworkCore;
@@ -18,8 +19,10 @@ public class AppDbContext : DbContext
     {
         modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
 
-        modelBuilder.Entity<Category>().HasQueryFilter(c => c.CompanyId =="BRA" /*_companyProvider.GetCurrentCompanyId()*/);
-        
+       // modelBuilder.Entity<Category>().HasQueryFilter( /*c => c.CompanyId =="BRA"*/_companyProvider.GetCurrentCompanyId());
+       
+       // modelBuilder.Entity<Category>().HasQueryFilter( c => c.CompanyId ==_companyProvider.GetCurrentCompanyId());
+       
         foreach (var relationship in modelBuilder.Model.GetEntityTypes()
                      .SelectMany(e => e.GetForeignKeys()))
         {
