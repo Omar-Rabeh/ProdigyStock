@@ -25,7 +25,7 @@ public class ProductConfiguration : IEntityTypeConfiguration<Product>
         builder.Property(p => p.TaxCost).HasPrecision(10, 3);
 
         /*
-        builder.HasOne(x => x.Company).WithMany()
+        builder.HasOne(x => x.Mapper).WithMany()
             .HasForeignKey(x => x.CompanyId)
             .OnDelete(DeleteBehavior.Restrict);
             */

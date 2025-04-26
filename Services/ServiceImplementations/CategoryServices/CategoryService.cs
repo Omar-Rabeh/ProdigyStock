@@ -27,7 +27,7 @@ public class CategoryService<TRequest, TResponse>(IUnitOfWork unitOfWork) : IGen
         
         await _unitOfWork.Repository<Category>().AddAsync(category);
         var result = await _unitOfWork.CompleteAsync();
-        return result < 1 ? throw new ResultException("Company is not Created", "", 400)
+        return result < 1 ? throw new ResultException("Mapper is not Created", "", 400)
             :contract;
         
     }
@@ -65,7 +65,7 @@ public class CategoryService<TRequest, TResponse>(IUnitOfWork unitOfWork) : IGen
         var result = await _unitOfWork.CompleteAsync();
 
         if (result != 1)
-            throw new ResultException("Company is not Updated", "", 400);
+            throw new ResultException("Mapper is not Updated", "", 400);
     }
 
     public async ValueTask Delete(Guid contractId)

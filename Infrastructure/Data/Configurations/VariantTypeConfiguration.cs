@@ -18,7 +18,7 @@ public class VariantTypeConfiguration : IEntityTypeConfiguration<VariantType>
         builder.Property(x => x.Name).HasMaxLength(30);
 
         /*
-        builder.HasOne(vt => vt.Company).WithMany()
+        builder.HasOne(vt => vt.Mapper).WithMany()
             .HasForeignKey(vt => vt.CompanyId)
             .OnDelete(DeleteBehavior.Restrict);
             */

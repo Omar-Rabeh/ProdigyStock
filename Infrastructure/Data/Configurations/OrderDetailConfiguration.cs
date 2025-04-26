@@ -18,7 +18,7 @@ public class OrderDetailConfiguration : IEntityTypeConfiguration<OrderDetail>
         builder.Property(d => d.UnitPrice).HasPrecision(10, 3);
         builder.Property(d => d.TotalPrice).HasPrecision(10, 3);
 
-      /*  builder.HasOne(x => x.Company).WithMany()
+      /*  builder.HasOne(x => x.Mapper).WithMany()
             .HasForeignKey(x => x.CompanyId)
             .OnDelete(DeleteBehavior.Restrict);*/
     }

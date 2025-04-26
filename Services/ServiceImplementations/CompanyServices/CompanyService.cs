@@ -17,7 +17,7 @@ public class CompanyService<TRequest, TResponse>(IUnitOfWork unitOfWork) : IGene
     public async ValueTask<TRequest> Create(TRequest contract)
     {
         var operations = contract as CompanyOperationsContract 
-                        ?? throw new ResultException("Company Not Created",
+                        ?? throw new ResultException("Mapper Not Created",
                                                            $"the {nameof(CompanyOperationsContract)} Can't Be null is null",
                                                            400);
         
@@ -31,7 +31,7 @@ public class CompanyService<TRequest, TResponse>(IUnitOfWork unitOfWork) : IGene
        //todo need handel result < 1 :: 
        
        
-        return result < 1 ? throw new ResultException("Company is not Created", "", 400)
+        return result < 1 ? throw new ResultException("Mapper is not Created", "", 400)
                 :contract;;
     }
 
@@ -69,7 +69,7 @@ public class CompanyService<TRequest, TResponse>(IUnitOfWork unitOfWork) : IGene
         var result = await _unitOfWork.CompleteAsync();
 
         if (result != 1)
-            throw new ResultException("Company is not Updated", "", 400);
+            throw new ResultException("Mapper is not Updated", "", 400);
     }
 
     public async ValueTask Delete(string contractId)
@@ -80,7 +80,7 @@ public class CompanyService<TRequest, TResponse>(IUnitOfWork unitOfWork) : IGene
         var result = await _unitOfWork.CompleteAsync();
         
         if (result != 1)
-            throw new ResultException("Company is not Deleted", "", 400);
+            throw new ResultException("Mapper is not Deleted", "", 400);
     }
 
     private async  ValueTask<Company>  GetCompanyById(string companyId)

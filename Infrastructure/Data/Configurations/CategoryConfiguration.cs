@@ -20,7 +20,7 @@ public class CategoryConfiguration : IEntityTypeConfiguration<Category>
         
         
         /*
-        builder.HasOne(x => x.Company).WithMany()
+        builder.HasOne(x => x.Mapper).WithMany()
             .HasForeignKey(x => x.CompanyId)
             .OnDelete(DeleteBehavior.Restrict);
         */

@@ -15,6 +15,6 @@ public class Companies(ServiceFactory<CompanyOperationsContract, CompanyContract
         var services = _serviceFactory.BuildCompanyServices();
         await services.Delete(companyId );
         
-        return  Ok("Company is Deleted");
+        return  Ok("Mapper is Deleted");
     }
 }

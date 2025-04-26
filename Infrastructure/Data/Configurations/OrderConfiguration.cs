@@ -19,7 +19,7 @@ public class OrderConfiguration : IEntityTypeConfiguration<Order>
         builder.Property(o => o.OrderStatus)
             .HasConversion( os => os.ToString() , s => (OrderStatus) Enum.Parse(typeof(OrderStatus), s) );
        /* 
-        builder.HasOne(x => x.Company).WithMany()
+        builder.HasOne(x => x.Mapper).WithMany()
             .HasForeignKey(x => x.CompanyId)
             .OnDelete(DeleteBehavior.Restrict);
             */

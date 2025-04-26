@@ -17,9 +17,9 @@ public class MasterProductConfiguration : IEntityTypeConfiguration<MasterProduct
         
         builder.Property(p => p.Name).HasMaxLength(30);
 
-        // Company
+        // Mapper
         /*
-        builder.HasOne(x => x.Company).WithMany()
+        builder.HasOne(x => x.Mapper).WithMany()
             .HasForeignKey(x => x.CompanyId)
             .OnDelete(DeleteBehavior.l);
         */

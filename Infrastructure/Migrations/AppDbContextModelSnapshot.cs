@@ -64,7 +64,7 @@ namespace Infrastructure.Migrations
                     b.ToTable("Categories", (string)null);
                 });
 
-            modelBuilder.Entity("Core.Entities.Companies.Company", b =>
+            modelBuilder.Entity("Core.Entities.Companies.Mapper", b =>
                 {
                     b.Property<string>("CompanyId")
                         .HasColumnType("nvarchar(450)");
@@ -618,18 +618,18 @@ namespace Infrastructure.Migrations
 
             modelBuilder.Entity("Core.Entities.Categories.Category", b =>
                 {
-                    b.HasOne("Core.Entities.Companies.Company", "Company")
+                    b.HasOne("Core.Entities.Companies.Mapper", "Mapper")
                         .WithMany("Categories")
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.Navigation("Company");
+                    b.Navigation("Mapper");
                 });
 
             modelBuilder.Entity("Core.Entities.Inventories.Inventory", b =>
                 {
-                    b.HasOne("Core.Entities.Companies.Company", "Company")
+                    b.HasOne("Core.Entities.Companies.Mapper", "Mapper")
                         .WithMany("Inventories")
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -647,7 +647,7 @@ namespace Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.Navigation("Company");
+                    b.Navigation("Mapper");
 
                     b.Navigation("Product");
 
@@ -662,7 +662,7 @@ namespace Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Core.Entities.Companies.Company", "Company")
+                    b.HasOne("Core.Entities.Companies.Mapper", "Mapper")
                         .WithMany()
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -670,12 +670,12 @@ namespace Infrastructure.Migrations
 
                     b.Navigation("Category");
 
-                    b.Navigation("Company");
+                    b.Navigation("Mapper");
                 });
 
             modelBuilder.Entity("Core.Entities.OrderDetails.OrderDetail", b =>
                 {
-                    b.HasOne("Core.Entities.Companies.Company", "Company")
+                    b.HasOne("Core.Entities.Companies.Mapper", "Mapper")
                         .WithMany("OrderDetails")
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -693,7 +693,7 @@ namespace Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.Navigation("Company");
+                    b.Navigation("Mapper");
 
                     b.Navigation("Order");
 
@@ -702,18 +702,18 @@ namespace Infrastructure.Migrations
 
             modelBuilder.Entity("Core.Entities.Orders.Order", b =>
                 {
-                    b.HasOne("Core.Entities.Companies.Company", "Company")
+                    b.HasOne("Core.Entities.Companies.Mapper", "Mapper")
                         .WithMany("Orders")
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.Navigation("Company");
+                    b.Navigation("Mapper");
                 });
 
             modelBuilder.Entity("Core.Entities.Products.Product", b =>
                 {
-                    b.HasOne("Core.Entities.Companies.Company", "Company")
+                    b.HasOne("Core.Entities.Companies.Mapper", "Mapper")
                         .WithMany()
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -725,14 +725,14 @@ namespace Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.Navigation("Company");
+                    b.Navigation("Mapper");
 
                     b.Navigation("MasterProduct");
                 });
 
             modelBuilder.Entity("Core.Entities.Transactions.Transaction", b =>
                 {
-                    b.HasOne("Core.Entities.Companies.Company", "Company")
+                    b.HasOne("Core.Entities.Companies.Mapper", "Mapper")
                         .WithMany()
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -750,7 +750,7 @@ namespace Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.Navigation("Company");
+                    b.Navigation("Mapper");
 
                     b.Navigation("Product");
 
@@ -759,7 +759,7 @@ namespace Infrastructure.Migrations
 
             modelBuilder.Entity("Core.Entities.VariantDimensions.VariantDimension", b =>
                 {
-                    b.HasOne("Core.Entities.Companies.Company", "Company")
+                    b.HasOne("Core.Entities.Companies.Mapper", "Mapper")
                         .WithMany()
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -777,7 +777,7 @@ namespace Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.Navigation("Company");
+                    b.Navigation("Mapper");
 
                     b.Navigation("Product");
 
@@ -786,18 +786,18 @@ namespace Infrastructure.Migrations
 
             modelBuilder.Entity("Core.Entities.VariantTypes.VariantType", b =>
                 {
-                    b.HasOne("Core.Entities.Companies.Company", "Company")
+                    b.HasOne("Core.Entities.Companies.Mapper", "Mapper")
                         .WithMany()
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.Navigation("Company");
+                    b.Navigation("Mapper");
                 });
 
             modelBuilder.Entity("Core.Entities.Warehouses.Warehouse", b =>
                 {
-                    b.HasOne("Core.Entities.Companies.Company", "Company")
+                    b.HasOne("Core.Entities.Companies.Mapper", "Mapper")
                         .WithMany("Warehouses")
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -828,7 +828,7 @@ namespace Infrastructure.Migrations
                                 .HasForeignKey("WarehouseId");
                         });
 
-                    b.Navigation("Company");
+                    b.Navigation("Mapper");
 
                     b.Navigation("Location")
                         .IsRequired();
@@ -839,7 +839,7 @@ namespace Infrastructure.Migrations
                     b.Navigation("MasterProducts");
                 });
 
-            modelBuilder.Entity("Core.Entities.Companies.Company", b =>
+            modelBuilder.Entity("Core.Entities.Companies.Mapper", b =>
                 {
                     b.Navigation("Categories");
 

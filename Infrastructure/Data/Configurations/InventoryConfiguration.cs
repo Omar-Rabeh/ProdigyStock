@@ -21,7 +21,7 @@ public class InventoryConfiguration : IEntityTypeConfiguration<Inventory>
 
         // builder.Property(x => x.Notes).HasMaxLength(300);
         /*
-        builder.HasOne(x => x.Company).WithMany()
+        builder.HasOne(x => x.Mapper).WithMany()
             .HasForeignKey(x => x.CompanyId)
             .OnDelete(DeleteBehavior.Restrict);
             */

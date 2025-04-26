@@ -4,7 +4,7 @@ public static class Routes
 {
     public static class CompaniesRoutes
     {
-        public const string BaseUrl = "/Company";
+        public const string BaseUrl = "/Mapper";
         public const string Delete = BaseUrl + "/{CompanyId}";
         public const string ReadById = BaseUrl + "/{CompanyId}";
         public const string Update = BaseUrl + "/{CompanyId}";
