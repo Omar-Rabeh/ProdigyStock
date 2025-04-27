@@ -3,6 +3,7 @@ using Core.Interfaces.Services;
 using Services.ServiceImplementations.CategoryServices;
 using Services.ServiceImplementations.CompanyServices;
 using Services.ServiceImplementations.MasterProductServices;
+using Services.ServiceImplementations.VariantTypeServices;
 
 namespace Services.Factories;
 
@@ -18,5 +19,8 @@ public class ServiceFactory <TRequest, TResponse>(IUnitOfWork unitOfWork)
     
     public  IReadGenericServices<TRequest, TResponse,Guid,Guid> BuildMasterProductServices()
         => new MasterProductService<TRequest, TResponse>(_unitOfWork);
+    
+    public  IGenericServices<TRequest, TResponse,Guid> BuildVariantTypeServices()
+        => new VariantTypeService<TRequest, TResponse>(_unitOfWork);
     
 }

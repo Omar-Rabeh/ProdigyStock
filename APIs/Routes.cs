@@ -31,5 +31,14 @@ public static class Routes
         public const string ReadSingleByCategoryId = CategoriesRoutes.ReadById + ReadById;
         public const string UpdateProductCategoryId = CategoriesRoutes.BaseUrl + ReadById;
     }
+    
+    public static class VariantTypeRoutes
+    {
+        public const string BaseUrl = "/VariantType";
+        public const string Delete = BaseUrl + "/{VariantTypeId}";
+        public const string ReadById = BaseUrl + "/{VariantTypeId}";
+        public const string Update = BaseUrl + "/{VariantTypeId}";
+
+    }
 
 }
