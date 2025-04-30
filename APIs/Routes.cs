@@ -40,5 +40,17 @@ public static class Routes
         public const string Update = BaseUrl + "/{VariantTypeId}";
 
     }
+    
+    public static class ProductRoutes
+    {
+        public const string BaseUrl = "/Product";
+        public const string Delete = BaseUrl + "/{ProductId}";
+        public const string ReadById = BaseUrl + "/{ProductId}";
+        public const string Update = BaseUrl + "/{ProductId}";
+
+        public const string ReadByMasterProductId = MasterProductRoutes.ReadById + BaseUrl;
+        public const string ReadProductByMasterProductId = MasterProductRoutes.ReadById + ReadById;
+        public const string UpdateProductMasterProductId = MasterProductRoutes.BaseUrl + ReadById;
+    }
 
 }
