@@ -7,7 +7,6 @@ namespace Core.Entities.VariantDimensions;
 
 public class VariantDimension : BaseEntity,ITenantEntity
 {
-    public Guid VariantDimensionId { get; set; }
     public string Value { get; set; } = string.Empty;
     
     // relations

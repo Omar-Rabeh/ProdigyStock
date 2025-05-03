@@ -9,15 +9,17 @@ public class VariantDimensionConfiguration : IEntityTypeConfiguration<VariantDim
     public void Configure(EntityTypeBuilder<VariantDimension> builder)
     {
         builder.ToTable("VariantDimensions");
-        builder.HasKey(x => x.Id);
+        builder.HasKey(x => new { x.ProductId, x.VariantTypeId});
+
+        builder.HasAlternateKey(x => x.Id);
         builder.Property(x => x.Id).ValueGeneratedOnAdd();
+
         
-        builder.HasIndex(p => p.VariantDimensionId).IsUnique();
+        builder.Property(x => x.Value).HasMaxLength(40);
         
-        builder.Property(x => x.Value).HasMaxLength(30);
-        
-        builder.HasOne(x => x.Company).WithMany()
-            .HasForeignKey(x => x.CompanyId)
-            .OnDelete(DeleteBehavior.Restrict);
+        builder.HasOne(x => x.Company).WithMany() 
+            .HasForeignKey(x => x.CompanyId);
+        //  .OnDelete(DeleteBehavior.Restrict);
+        // */
     }
 }

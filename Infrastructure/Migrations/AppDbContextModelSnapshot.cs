@@ -64,7 +64,7 @@ namespace Infrastructure.Migrations
                     b.ToTable("Categories", (string)null);
                 });
 
-            modelBuilder.Entity("Core.Entities.Companies.Mapper", b =>
+            modelBuilder.Entity("Core.Entities.Companies.Company", b =>
                 {
                     b.Property<string>("CompanyId")
                         .HasColumnType("nvarchar(450)");
@@ -94,8 +94,7 @@ namespace Infrastructure.Migrations
 
                     b.HasKey("CompanyId");
 
-                    b.HasIndex("Id")
-                        .IsUnique();
+                    b.HasAlternateKey("Id");
 
                     b.ToTable("Companies", (string)null);
                 });
@@ -475,11 +474,11 @@ namespace Infrastructure.Migrations
 
             modelBuilder.Entity("Core.Entities.VariantDimensions.VariantDimension", b =>
                 {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
+                    b.Property<int>("ProductId")
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                    b.Property<int>("VariantTypeId")
+                        .HasColumnType("int");
 
                     b.Property<string>("CompanyId")
                         .IsRequired()
@@ -491,34 +490,28 @@ namespace Infrastructure.Migrations
                     b.Property<DateTimeOffset>("CreatedOn")
                         .HasColumnType("datetimeoffset");
 
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
                     b.Property<Guid>("ModifiedBy")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTimeOffset>("ModifiedOn")
                         .HasColumnType("datetimeoffset");
 
-                    b.Property<int>("ProductId")
-                        .HasColumnType("int");
-
                     b.Property<string>("Value")
                         .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("nvarchar(30)");
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
 
-                    b.Property<Guid>("VariantDimensionId")
-                        .HasColumnType("uniqueidentifier");
+                    b.HasKey("ProductId", "VariantTypeId");
 
-                    b.Property<int>("VariantTypeId")
-                        .HasColumnType("int");
-
-                    b.HasKey("Id");
+                    b.HasAlternateKey("Id");
 
                     b.HasIndex("CompanyId");
-
-                    b.HasIndex("ProductId");
-
-                    b.HasIndex("VariantDimensionId")
-                        .IsUnique();
 
                     b.HasIndex("VariantTypeId");
 
@@ -618,18 +611,18 @@ namespace Infrastructure.Migrations
 
             modelBuilder.Entity("Core.Entities.Categories.Category", b =>
                 {
-                    b.HasOne("Core.Entities.Companies.Mapper", "Mapper")
+                    b.HasOne("Core.Entities.Companies.Company", "Company")
                         .WithMany("Categories")
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.Navigation("Mapper");
+                    b.Navigation("Company");
                 });
 
             modelBuilder.Entity("Core.Entities.Inventories.Inventory", b =>
                 {
-                    b.HasOne("Core.Entities.Companies.Mapper", "Mapper")
+                    b.HasOne("Core.Entities.Companies.Company", "Company")
                         .WithMany("Inventories")
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -647,7 +640,7 @@ namespace Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.Navigation("Mapper");
+                    b.Navigation("Company");
 
                     b.Navigation("Product");
 
@@ -662,7 +655,7 @@ namespace Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Core.Entities.Companies.Mapper", "Mapper")
+                    b.HasOne("Core.Entities.Companies.Company", "Company")
                         .WithMany()
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -670,12 +663,12 @@ namespace Infrastructure.Migrations
 
                     b.Navigation("Category");
 
-                    b.Navigation("Mapper");
+                    b.Navigation("Company");
                 });
 
             modelBuilder.Entity("Core.Entities.OrderDetails.OrderDetail", b =>
                 {
-                    b.HasOne("Core.Entities.Companies.Mapper", "Mapper")
+                    b.HasOne("Core.Entities.Companies.Company", "Company")
                         .WithMany("OrderDetails")
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -693,7 +686,7 @@ namespace Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.Navigation("Mapper");
+                    b.Navigation("Company");
 
                     b.Navigation("Order");
 
@@ -702,18 +695,18 @@ namespace Infrastructure.Migrations
 
             modelBuilder.Entity("Core.Entities.Orders.Order", b =>
                 {
-                    b.HasOne("Core.Entities.Companies.Mapper", "Mapper")
+                    b.HasOne("Core.Entities.Companies.Company", "Company")
                         .WithMany("Orders")
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.Navigation("Mapper");
+                    b.Navigation("Company");
                 });
 
             modelBuilder.Entity("Core.Entities.Products.Product", b =>
                 {
-                    b.HasOne("Core.Entities.Companies.Mapper", "Mapper")
+                    b.HasOne("Core.Entities.Companies.Company", "Company")
                         .WithMany()
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -725,14 +718,14 @@ namespace Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.Navigation("Mapper");
+                    b.Navigation("Company");
 
                     b.Navigation("MasterProduct");
                 });
 
             modelBuilder.Entity("Core.Entities.Transactions.Transaction", b =>
                 {
-                    b.HasOne("Core.Entities.Companies.Mapper", "Mapper")
+                    b.HasOne("Core.Entities.Companies.Company", "Company")
                         .WithMany()
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -750,7 +743,7 @@ namespace Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.Navigation("Mapper");
+                    b.Navigation("Company");
 
                     b.Navigation("Product");
 
@@ -759,7 +752,7 @@ namespace Infrastructure.Migrations
 
             modelBuilder.Entity("Core.Entities.VariantDimensions.VariantDimension", b =>
                 {
-                    b.HasOne("Core.Entities.Companies.Mapper", "Mapper")
+                    b.HasOne("Core.Entities.Companies.Company", "Company")
                         .WithMany()
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -777,7 +770,7 @@ namespace Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.Navigation("Mapper");
+                    b.Navigation("Company");
 
                     b.Navigation("Product");
 
@@ -786,18 +779,18 @@ namespace Infrastructure.Migrations
 
             modelBuilder.Entity("Core.Entities.VariantTypes.VariantType", b =>
                 {
-                    b.HasOne("Core.Entities.Companies.Mapper", "Mapper")
+                    b.HasOne("Core.Entities.Companies.Company", "Company")
                         .WithMany()
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.Navigation("Mapper");
+                    b.Navigation("Company");
                 });
 
             modelBuilder.Entity("Core.Entities.Warehouses.Warehouse", b =>
                 {
-                    b.HasOne("Core.Entities.Companies.Mapper", "Mapper")
+                    b.HasOne("Core.Entities.Companies.Company", "Company")
                         .WithMany("Warehouses")
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -828,7 +821,7 @@ namespace Infrastructure.Migrations
                                 .HasForeignKey("WarehouseId");
                         });
 
-                    b.Navigation("Mapper");
+                    b.Navigation("Company");
 
                     b.Navigation("Location")
                         .IsRequired();
@@ -839,7 +832,7 @@ namespace Infrastructure.Migrations
                     b.Navigation("MasterProducts");
                 });
 
-            modelBuilder.Entity("Core.Entities.Companies.Mapper", b =>
+            modelBuilder.Entity("Core.Entities.Companies.Company", b =>
                 {
                     b.Navigation("Categories");
 
