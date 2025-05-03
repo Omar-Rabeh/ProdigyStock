@@ -4,7 +4,7 @@ public static class Routes
 {
     public static class CompaniesRoutes
     {
-        public const string BaseUrl = "/Mapper";
+        public const string BaseUrl = "/Company";
         public const string Delete = BaseUrl + "/{CompanyId}";
         public const string ReadById = BaseUrl + "/{CompanyId}";
         public const string Update = BaseUrl + "/{CompanyId}";
@@ -51,6 +51,14 @@ public static class Routes
         public const string ReadByMasterProductId = MasterProductRoutes.ReadById + BaseUrl;
         public const string ReadProductByMasterProductId = MasterProductRoutes.ReadById + ReadById;
         public const string UpdateProductMasterProductId = MasterProductRoutes.BaseUrl + ReadById;
+    }
+    
+    public static class VariantDimensionRoutes
+    {
+        public const string BaseUrl  = "/VariantDimension";
+        public const string Delete   = BaseUrl + "/{ProductId}/{VariantTypeId}";
+        public const string ReadById = BaseUrl + "/{ProductId}/{VariantTypeId}";
+        public const string Update   = BaseUrl + "/{ProductId}/{VariantTypeId}";
     }
 
 }

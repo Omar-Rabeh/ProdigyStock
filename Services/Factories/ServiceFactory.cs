@@ -4,7 +4,9 @@ using Services.ServiceImplementations.CategoryServices;
 using Services.ServiceImplementations.CompanyServices;
 using Services.ServiceImplementations.MasterProductServices;
 using Services.ServiceImplementations.ProductServices;
+using Services.ServiceImplementations.VariantDimensionServices;
 using Services.ServiceImplementations.VariantTypeServices;
+using Shared.Contracts.VariantDimension;
 
 namespace Services.Factories;
 
@@ -26,4 +28,7 @@ public class ServiceFactory <TRequest, TResponse>(IUnitOfWork unitOfWork)
     
     public  IReadGenericServices<TRequest, TResponse,Guid,Guid> BuildProductServices()
         => new ProductService<TRequest, TResponse>(_unitOfWork);
+    
+    public  IGenericServices<VariantDimensionOperationsContract, VariantDimensionContract, (Guid ProductId, Guid VariantTypeId)> BuildVariantDimensionServices()
+        => new VariantDimensionService<TRequest, TResponse>(_unitOfWork);
 }
