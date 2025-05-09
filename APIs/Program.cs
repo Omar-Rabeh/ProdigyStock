@@ -1,11 +1,13 @@
+using APIs.Middlewares;
 using Infrastructure;
+using Infrastructure.Data;
 using Services;
 
 namespace APIs;
 
 public class Program
 {
-    public static void Main(string[] args)
+    public static async Task Main(string[] args)
     {
         var builder = WebApplication.CreateBuilder(args);
 
@@ -28,8 +30,11 @@ public class Program
         var app = builder.Build();
 
         // Configure the HTTP request pipeline.
+       
+        
         if (app.Environment.IsDevelopment())
         {
+            await app.UseAutoApplyMigrations<AppDbContext>();
             app.MapOpenApi();
         }
 
