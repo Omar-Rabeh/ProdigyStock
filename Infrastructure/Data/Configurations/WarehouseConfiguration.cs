@@ -19,12 +19,6 @@ public class WarehouseConfiguration : IEntityTypeConfiguration<Warehouse>
 
 
         builder.OwnsOne(w => w.Location , l => l.WithOwner());
-        // builder.Property(x => x.Location).HasMaxLength(300);
-        /*
-        builder.HasOne(x => x.Mapper).WithMany()
-            .HasForeignKey(x => x.CompanyId)
-            .OnDelete(DeleteBehavior.Restrict);
-        */
         
     }
 }

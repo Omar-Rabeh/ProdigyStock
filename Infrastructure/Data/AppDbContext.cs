@@ -19,17 +19,13 @@ public class AppDbContext : DbContext
     {
         modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
 
-       // modelBuilder.Entity<Category>().HasQueryFilter( /*c => c.CompanyId =="BRA"*/_companyProvider.GetCurrentCompanyId());
-       
-       // modelBuilder.Entity<Category>().HasQueryFilter( c => c.CompanyId ==_companyProvider.GetCurrentCompanyId());
        
         foreach (var relationship in modelBuilder.Model.GetEntityTypes()
+                     .Where(e => !e.IsOwned()) // ✅ Skip owned types like Location
                      .SelectMany(e => e.GetForeignKeys()))
         {
-            // Set delete behavior to Restrict
             relationship.DeleteBehavior = DeleteBehavior.Restrict;
         }
-        
     }
     
     

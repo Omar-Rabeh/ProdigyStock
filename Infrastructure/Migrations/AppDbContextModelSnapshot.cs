@@ -815,7 +815,7 @@ namespace Infrastructure.Migrations
 
                             b1.HasKey("WarehouseId");
 
-                            b1.ToTable("Warehouses");
+                            b1.ToTable("Warehouses", (string)null);
 
                             b1.WithOwner()
                                 .HasForeignKey("WarehouseId");
