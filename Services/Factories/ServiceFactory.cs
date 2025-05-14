@@ -2,11 +2,13 @@ using Core.Interfaces.Factories;
 using Core.Interfaces.Services;
 using Services.ServiceImplementations.CategoryServices;
 using Services.ServiceImplementations.CompanyServices;
+using Services.ServiceImplementations.InventoryServices;
 using Services.ServiceImplementations.MasterProductServices;
 using Services.ServiceImplementations.ProductServices;
 using Services.ServiceImplementations.VariantDimensionServices;
 using Services.ServiceImplementations.VariantTypeServices;
 using Services.ServiceImplementations.WarehouseServices;
+using Shared.Contracts.Inventory;
 using Shared.Contracts.VariantDimension;
 using Shared.Contracts.Warehouse;
 
@@ -36,4 +38,7 @@ public class ServiceFactory <TRequest, TResponse>(IUnitOfWork unitOfWork)
 
     public IGenericServices<WarehouseOperationsContract, WarehouseContract, Guid> BuildWarehouseServices()
         => new WarehouseService(_unitOfWork);
+    
+    public IGenericServices<InventoryOperationsContract ,InventoryContract,Guid> BuildInventoryServices()
+        => new InventoryService(_unitOfWork);
 }

@@ -68,5 +68,13 @@ public static class Routes
         public const string ReadById = BaseUrl + "/{WarehouseId}";
         public const string Update   = BaseUrl + "/{WarehouseId}";
     }
+    
+    public static class InventoryRoutes
+    {
+        public const string BaseUrl  = "/Inventory";
+        public const string Delete   = BaseUrl + "/{InventoryId}";
+        public const string ReadById = BaseUrl + "/{InventoryId}";
+        public const string Update   = BaseUrl + "/{InventoryId}";
+    }
 
 }
