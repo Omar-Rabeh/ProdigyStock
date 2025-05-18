@@ -84,5 +84,12 @@ public static class Routes
         public const string ReadById = BaseUrl + "/{OrderId}";
         public const string Update   = BaseUrl + "/{OrderId}";
     }
+    public static class OrderDetailRoutes
+    {
+        public const string BaseUrl  = "/OrderDetail";
+        public const string Delete   = BaseUrl + "/{OrderDetailId}";
+        public const string ReadById = BaseUrl + "/{OrderDetailId}";
+        public const string Update   = BaseUrl + "/{OrderDetailId}";
+    }
 
 }
