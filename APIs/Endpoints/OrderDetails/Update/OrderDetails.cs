@@ -19,3 +19,4 @@ public class OrderDetails(ServiceFactory<OrderDetailOperationsContract, OrderDet
         return Ok("Order detail updated");
     }
 }
+

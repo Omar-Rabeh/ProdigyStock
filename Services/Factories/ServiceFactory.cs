@@ -7,12 +7,14 @@ using Services.ServiceImplementations.MasterProductServices;
 using Services.ServiceImplementations.OrderDetailsServices;
 using Services.ServiceImplementations.OrderService;
 using Services.ServiceImplementations.ProductServices;
+using Services.ServiceImplementations.TransactionServices;
 using Services.ServiceImplementations.VariantDimensionServices;
 using Services.ServiceImplementations.VariantTypeServices;
 using Services.ServiceImplementations.WarehouseServices;
 using Shared.Contracts.Inventory;
 using Shared.Contracts.Order;
 using Shared.Contracts.OrderDetail;
+using Shared.Contracts.Transaction;
 using Shared.Contracts.VariantDimension;
 using Shared.Contracts.Warehouse;
 
@@ -52,8 +54,10 @@ public class ServiceFactory <TRequest, TResponse>(IUnitOfWork unitOfWork)
     public IGenericServices<OrderDetailOperationsContract, OrderDetailContract, Guid> BuildOrderDetailServices()
         => new OrderDetailService(_unitOfWork);
     
-    
-/*
+    public IGenericServices<TransactionOperationsContract, TransactionContract, Guid> BuildTransactionServices()
+        => new TransactionService(_unitOfWork);
+
+    /*
     public IGenericServices<TOperations, TContract,Tkey> GetService<TOperations, TContract,Tkey>(IUnitOfWork unitOfWork)
         => ;
     */

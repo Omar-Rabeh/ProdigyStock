@@ -91,5 +91,11 @@ public static class Routes
         public const string ReadById = BaseUrl + "/{OrderDetailId}";
         public const string Update   = BaseUrl + "/{OrderDetailId}";
     }
-
+    public static class TransactionRoutes
+    {
+        public const string BaseUrl  = "/Transaction";
+        public const string Delete   = BaseUrl + "/{TransactionId}";
+        public const string ReadById = BaseUrl + "/{TransactionId}";
+        public const string Update   = BaseUrl + "/{TransactionId}";
+    }
 }
