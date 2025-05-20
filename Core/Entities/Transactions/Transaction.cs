@@ -1,4 +1,5 @@
 using Core.Entities.Companies;
+using Core.Entities.OrderDetails;
 using Core.Entities.Products;
 using Core.Entities.Warehouses;
 using Core.Interfaces.Factories;
@@ -24,6 +25,8 @@ public class Transaction : BaseEntity,ITenantEntity
 
     public int WarehouseId { get; set; }
     public Warehouse Warehouse { get; set; }
-
+    
+    public int OrderDetailId { get; set; }
+    public OrderDetail OrderDetail { get; set; }
 
 }

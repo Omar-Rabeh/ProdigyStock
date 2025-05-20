@@ -438,6 +438,9 @@ namespace Infrastructure.Migrations
                         .HasMaxLength(300)
                         .HasColumnType("nvarchar(300)");
 
+                    b.Property<int>("OrderDetailId")
+                        .HasColumnType("int");
+
                     b.Property<int>("ProductId")
                         .HasColumnType("int");
 
@@ -461,6 +464,8 @@ namespace Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("CompanyId");
+
+                    b.HasIndex("OrderDetailId");
 
                     b.HasIndex("ProductId");
 
@@ -731,6 +736,12 @@ namespace Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("Core.Entities.OrderDetails.OrderDetail", "OrderDetail")
+                        .WithMany("Transactions")
+                        .HasForeignKey("OrderDetailId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.HasOne("Core.Entities.Products.Product", "Product")
                         .WithMany("Transactions")
                         .HasForeignKey("ProductId")
@@ -744,6 +755,8 @@ namespace Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("Company");
+
+                    b.Navigation("OrderDetail");
 
                     b.Navigation("Product");
 
@@ -815,7 +828,7 @@ namespace Infrastructure.Migrations
 
                             b1.HasKey("WarehouseId");
 
-                            b1.ToTable("Warehouses", (string)null);
+                            b1.ToTable("Warehouses");
 
                             b1.WithOwner()
                                 .HasForeignKey("WarehouseId");
@@ -848,6 +861,11 @@ namespace Infrastructure.Migrations
             modelBuilder.Entity("Core.Entities.MasterProducts.MasterProduct", b =>
                 {
                     b.Navigation("Products");
+                });
+
+            modelBuilder.Entity("Core.Entities.OrderDetails.OrderDetail", b =>
+                {
+                    b.Navigation("Transactions");
                 });
 
             modelBuilder.Entity("Core.Entities.Orders.Order", b =>

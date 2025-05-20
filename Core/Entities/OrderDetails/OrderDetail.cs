@@ -1,6 +1,7 @@
 using Core.Entities.Companies;
 using Core.Entities.Orders;
 using Core.Entities.Products;
+using Core.Entities.Transactions;
 using Core.Interfaces.Factories;
 
 namespace Core.Entities.OrderDetails;
@@ -20,5 +21,7 @@ public class OrderDetail:BaseEntity ,ITenantEntity
 
     public int ProductId { get; set; }
     public Product Product { get; set; }
+    
+    public ICollection<Transaction> Transactions { get; set; } = new HashSet<Transaction>();
     
 }
