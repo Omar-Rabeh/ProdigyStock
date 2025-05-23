@@ -26,17 +26,29 @@ public class Program
         builder.Services.AddStockContext(connectionString.Value!)
                         .AddUnitOfWork()
                         .AddServicesRegistrations();
+
+        builder.Services.AddProblemDetails(options =>
+        {
+            options.CustomizeProblemDetails = context =>
+            {
+                context.ProblemDetails.Extensions.Remove("Type");
+                context.ProblemDetails.Extensions.Remove("traceId");
+            };
+        });
         
         var app = builder.Build();
 
         // Configure the HTTP request pipeline.
-       
+        app.UseMiddleware<ExceptionMiddleware>();
+
         
         if (app.Environment.IsDevelopment())
         {
             await app.UseAutoApplyMigrations<AppDbContext>();
             app.MapOpenApi();
         }
+        
+       // app.UseMiddleware<ExceptionMiddleware>();
 
         app.UseHttpsRedirection();
 
