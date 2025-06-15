@@ -4,18 +4,18 @@ using Core.Entities.MasterProducts;
 using Core.Entities.MasterProducts.Specifications;
 using Core.Entities.Products;
 using Core.Entities.Products.Specifications;
+using Core.Exceptions;
 using Core.Interfaces.Factories;
 using Core.Interfaces.Services;
-using Services.Exceptions;
+using Infrastructure.Data;
 using Services.Mapping;
-using Shared.Contracts.MasterProduct;
 using Shared.Contracts.Product;
 
 namespace Services.ServiceImplementations.ProductServices;
 
-public class ProductService<TRequest,TResponse>(IUnitOfWork unitOfWork) : IReadGenericServices<TRequest, TResponse,Guid ,Guid>
+public class ProductService<TRequest,TResponse>(IUnitOfWork<AppDbContext> unitOfWork) : IReadGenericServices<TRequest, TResponse,Guid ,Guid>
 {
-    private readonly IUnitOfWork _unitOfWork = unitOfWork;
+    private readonly IUnitOfWork<AppDbContext> _unitOfWork = unitOfWork;
     public async ValueTask<TRequest> Create(TRequest contract)
     {
         var operations = contract as ProductOperationsContract;

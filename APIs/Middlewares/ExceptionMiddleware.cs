@@ -1,7 +1,7 @@
 using System.Net;
 using System.Text.Json;
+using Core.Exceptions;
 using Microsoft.AspNetCore.Mvc;
-using Services.Exceptions;
 
 namespace APIs.Middlewares;
 

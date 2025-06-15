@@ -23,7 +23,9 @@ public class TransactionConfiguration : IEntityTypeConfiguration<Transaction>
             .HasConversion(t => t.ToString(), t => (TransactionType) Enum.Parse(typeof(TransactionType), t));
         
         
-       /* builder.Property(O => O.Subtotal)
-            .HasColumnType("decimal(18,2)");*/
+       /*
+        builder.Property(O => O.Subtotal)
+            .HasColumnType("decimal(18,2)");
+            */
     }
 }

@@ -5,20 +5,21 @@ using Core.Entities.VariantDimensions;
 using Core.Entities.VariantDimensions.Specifications;
 using Core.Entities.VariantTypes;
 using Core.Entities.VariantTypes.Specifications;
+using Core.Exceptions;
 using Core.Interfaces.Factories;
 using Core.Interfaces.Services;
-using Services.Exceptions;
+using Infrastructure.Data;
 using Services.Mapping;
 using Shared.Contracts.VariantDimension;
 
 namespace Services.ServiceImplementations.VariantDimensionServices;
 
 public class
-    VariantDimensionService<TRequest, TResponse>(IUnitOfWork unitOfWork)
+    VariantDimensionService<TRequest, TResponse>(IUnitOfWork<AppDbContext> unitOfWork)
     : IGenericServices<VariantDimensionOperationsContract,
         VariantDimensionContract, (Guid ProductId, Guid VariantTypeId)>
 {
-    private readonly IUnitOfWork _unitOfWork = unitOfWork;
+    private readonly IUnitOfWork<AppDbContext> _unitOfWork = unitOfWork;
 
     public async ValueTask<VariantDimensionOperationsContract> Create(VariantDimensionOperationsContract contract)
     {

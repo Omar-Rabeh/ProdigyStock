@@ -7,18 +7,18 @@ using Core.Entities.Transactions;
 using Core.Entities.Transactions.Specifications;
 using Core.Entities.Warehouses;
 using Core.Entities.Warehouses.Specifications;
+using Core.Exceptions;
 using Core.Interfaces.Factories;
 using Core.Interfaces.Services;
 using Infrastructure.Data;
-using Services.Exceptions;
 using Services.Mapping;
 using Shared.Contracts.Transaction;
 
 namespace Services.ServiceImplementations.TransactionServices;
 
-public class TransactionService(IUnitOfWork unitOfWork) : IGenericServices<TransactionOperationsContract, TransactionContract,Guid>
+public class TransactionService(IUnitOfWork<AppDbContext> unitOfWork) : IGenericServices<TransactionOperationsContract, TransactionContract,Guid>
 {
-    private readonly IUnitOfWork _unitOfWork = unitOfWork;
+    private readonly IUnitOfWork<AppDbContext> _unitOfWork = unitOfWork;
     public async ValueTask<TransactionOperationsContract> Create(TransactionOperationsContract contract)
     {
         var product = await _unitOfWork.Repository<Product>().GetAsync(new SingleProductSpecifications(contract.ProductId)) 

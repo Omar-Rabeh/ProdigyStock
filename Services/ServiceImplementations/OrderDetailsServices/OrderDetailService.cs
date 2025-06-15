@@ -5,18 +5,18 @@ using Core.Entities.Orders;
 using Core.Entities.Orders.Specifications;
 using Core.Entities.Products;
 using Core.Entities.Products.Specifications;
+using Core.Exceptions;
 using Core.Interfaces.Factories;
 using Core.Interfaces.Services;
-using Services.Exceptions;
+using Infrastructure.Data;
 using Services.Mapping;
-using Shared.Contracts.Order;
 using Shared.Contracts.OrderDetail;
 
 namespace Services.ServiceImplementations.OrderDetailsServices;
 
-public class OrderDetailService(IUnitOfWork unitOfWork) :IGenericServices<OrderDetailOperationsContract, OrderDetailContract,Guid>
+public class OrderDetailService(IUnitOfWork<AppDbContext> unitOfWork) :IGenericServices<OrderDetailOperationsContract, OrderDetailContract,Guid>
 {
-    private readonly IUnitOfWork _unitOfWork = unitOfWork;
+    private readonly IUnitOfWork<AppDbContext> _unitOfWork = unitOfWork;
     public async ValueTask<OrderDetailOperationsContract> Create(OrderDetailOperationsContract contract)
     {
         var order = await _unitOfWork.Repository<Order>().GetAsync(new SingleOrderSpecifications(contract.OrderId)) 

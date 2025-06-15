@@ -1,3 +1,4 @@
+using APIs.ExternalServices;
 using APIs.Middlewares;
 using Infrastructure;
 using Infrastructure.Data;
@@ -14,6 +15,9 @@ public class Program
         var connectionString = builder.Configuration.GetSection("ConnectionStrings:StockDB")
                                         ?? throw new Exception("No connection string");
         
+        var identityConnectionString = builder.Configuration.GetSection("ConnectionStrings:IdentityConnection")
+                                       ?? throw new Exception("No connection string for IdentityDB");
+        
         // Add services to the container.
         builder.Services.AddAuthorization();
         builder.Services.AddControllers();
@@ -27,6 +31,9 @@ public class Program
                         .AddUnitOfWork()
                         .AddServicesRegistrations();
 
+        builder.Services.AddAppIdentityContext(identityConnectionString.Value!);
+
+        
         builder.Services.AddProblemDetails(options =>
         {
             options.CustomizeProblemDetails = context =>
@@ -35,10 +42,15 @@ public class Program
                 context.ProblemDetails.Extensions.Remove("traceId");
             };
         });
+
+        builder.Services.AddSecurityServices(builder.Configuration);
+        
         
         var app = builder.Build();
 
         // Configure the HTTP request pipeline.
+        app.UseMiddleware<CompanyIdHeaderMiddleware>();
+        
         app.UseMiddleware<ExceptionMiddleware>();
 
         
@@ -52,8 +64,11 @@ public class Program
 
         app.UseHttpsRedirection();
 
-        app.UseAuthorization();
+       // app.UseAuthorization();
 
+        app.UseAuthentication();
+        app.UseAuthorization();
+        
         app.MapControllers();
         
         app.Run();

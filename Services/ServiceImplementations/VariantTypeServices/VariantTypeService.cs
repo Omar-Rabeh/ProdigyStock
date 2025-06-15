@@ -1,17 +1,18 @@
 using System.Net;
 using Core.Entities.VariantTypes;
 using Core.Entities.VariantTypes.Specifications;
+using Core.Exceptions;
 using Core.Interfaces.Factories;
 using Core.Interfaces.Services;
-using Services.Exceptions;
+using Infrastructure.Data;
 using Services.Mapping;
 using Shared.Contracts.VariantType;
 
 namespace Services.ServiceImplementations.VariantTypeServices;
 
-public class VariantTypeService<TRequest, TResponse>(IUnitOfWork unitOfWork) : IGenericServices<TRequest, TResponse,Guid>
+public class VariantTypeService<TRequest, TResponse>(IUnitOfWork<AppDbContext> unitOfWork) : IGenericServices<TRequest, TResponse,Guid>
 {
-    private readonly IUnitOfWork _unitOfWork = unitOfWork;
+    private readonly IUnitOfWork<AppDbContext> _unitOfWork = unitOfWork;
 
     public async ValueTask<TRequest> Create(TRequest contract)
     {

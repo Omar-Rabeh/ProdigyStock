@@ -1,17 +1,18 @@
 using System.Net;
 using Core.Entities.Companies;
 using Core.Entities.Companies.Specifications;
+using Core.Exceptions;
 using Core.Interfaces.Factories;
 using Core.Interfaces.Services;
-using Services.Exceptions;
+using Infrastructure.Data;
 using Services.Mapping;
 using Shared.Contracts.Company;
 
 namespace Services.ServiceImplementations.CompanyServices;
 
-public class CompanyService<TRequest, TResponse>(IUnitOfWork unitOfWork) : IGenericServices<TRequest, TResponse,string>
+public class CompanyService<TRequest, TResponse>(IUnitOfWork<AppDbContext> unitOfWork) : IGenericServices<TRequest, TResponse,string>
 {
-    private readonly IUnitOfWork _unitOfWork = unitOfWork;
+    private readonly IUnitOfWork<AppDbContext> _unitOfWork = unitOfWork;
     
     
     public async ValueTask<TRequest> Create(TRequest contract)

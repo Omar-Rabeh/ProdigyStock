@@ -2,6 +2,7 @@ using System.Reflection;
 using Core.Entities;
 using Core.Entities.Categories;
 using Core.Interfaces.Factories;
+using Infrastructure.Data.Configurations.IdentityApp;
 using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Data;
@@ -17,15 +18,18 @@ public class AppDbContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
+        // modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
+        ConfigurationHelper.ApplyConfigurations(modelBuilder);    
+        ConfigurationHelper.SetDeleteBehavior(modelBuilder, DeleteBehavior.Restrict);
 
-       
+       /*
         foreach (var relationship in modelBuilder.Model.GetEntityTypes()
                      .Where(e => !e.IsOwned()) // ✅ Skip owned types like Location
                      .SelectMany(e => e.GetForeignKeys()))
         {
             relationship.DeleteBehavior = DeleteBehavior.Restrict;
         }
+        */
     }
     
     

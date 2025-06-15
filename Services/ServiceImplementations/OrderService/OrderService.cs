@@ -1,17 +1,18 @@
 using System.Net;
 using Core.Entities.Orders;
 using Core.Entities.Orders.Specifications;
+using Core.Exceptions;
 using Core.Interfaces.Factories;
 using Core.Interfaces.Services;
-using Services.Exceptions;
+using Infrastructure.Data;
 using Services.Mapping;
 using Shared.Contracts.Order;
 
 namespace Services.ServiceImplementations.OrderService;
 
-public class OrderService(IUnitOfWork unitOfWork) : IGenericServices<OrderOperationsContract,OrderContract,Guid>
+public class OrderService(IUnitOfWork<AppDbContext> unitOfWork) : IGenericServices<OrderOperationsContract,OrderContract,Guid>
 {
-    private readonly IUnitOfWork _unitOfWork = unitOfWork;
+    private readonly IUnitOfWork<AppDbContext> _unitOfWork = unitOfWork;
     public async ValueTask<OrderOperationsContract> Create(OrderOperationsContract contract)
     {
         var order = MapperHelper.ContractToDomain(contract);

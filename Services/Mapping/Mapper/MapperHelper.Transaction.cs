@@ -1,6 +1,6 @@
 using System.Net;
 using Core.Entities.Transactions;
-using Services.Exceptions;
+using Core.Exceptions;
 using Shared.Contracts.Transaction;
 
 namespace Services.Mapping;

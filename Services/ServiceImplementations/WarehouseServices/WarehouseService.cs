@@ -1,17 +1,18 @@
 using System.Net;
 using Core.Entities.Warehouses;
 using Core.Entities.Warehouses.Specifications;
+using Core.Exceptions;
 using Core.Interfaces.Factories;
 using Core.Interfaces.Services;
-using Services.Exceptions;
+using Infrastructure.Data;
 using Services.Mapping;
 using Shared.Contracts.Warehouse;
 
 namespace Services.ServiceImplementations.WarehouseServices;
 
-public class WarehouseService(IUnitOfWork _unitOfWork) : IGenericServices<WarehouseOperationsContract,WarehouseContract,Guid>
+public class WarehouseService(IUnitOfWork<AppDbContext> _unitOfWork) : IGenericServices<WarehouseOperationsContract,WarehouseContract,Guid>
 {
-    private readonly IUnitOfWork _unitOfWork = _unitOfWork;
+    private readonly IUnitOfWork<AppDbContext> _unitOfWork = _unitOfWork;
     public async ValueTask<WarehouseOperationsContract> Create(WarehouseOperationsContract contract)
     {
         var warehouse = MapperHelper.ContractToDomain(contract);

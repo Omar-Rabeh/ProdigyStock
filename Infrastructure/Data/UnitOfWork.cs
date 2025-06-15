@@ -3,12 +3,13 @@ using Core.Entities;
 using Core.Interfaces;
 using Core.Interfaces.Factories;
 using Core.Interfaces.Repositories;
+using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Data;
 
-public class UnitOfWork(AppDbContext context) : IUnitOfWork
+public class UnitOfWork<TContext>(TContext context) : IUnitOfWork<TContext> where TContext : DbContext
 {
-    private  AppDbContext _context = context;
+    private  TContext _context = context;
     private readonly Hashtable _repositories = new ();
 
     public IGenericRepository<TEntity> Repository<TEntity>() where TEntity : BaseEntity
@@ -17,7 +18,7 @@ public class UnitOfWork(AppDbContext context) : IUnitOfWork
         
         if (!_repositories.ContainsKey(type))
         {
-            var repository = new GenericRepository<TEntity>(_context);
+            var repository = new GenericRepository<TEntity,TContext>(_context);
             _repositories.Add(type,repository);
         }
         

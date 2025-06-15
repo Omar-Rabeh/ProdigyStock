@@ -1,4 +1,4 @@
-namespace Services.Exceptions;
+namespace Core.Exceptions;
 
 public class ResultException(string error, string message , int statusCode) : Exception(message)
 {

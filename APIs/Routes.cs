@@ -4,49 +4,49 @@ public static class Routes
 {
     public static class CompaniesRoutes
     {
-        public const string BaseUrl = "/Company";
-        public const string Delete = BaseUrl + "/{CompanyId}";
+        public const string BaseUrl  = "/Company";
+        public const string Delete   = BaseUrl + "/{CompanyId}";
         public const string ReadById = BaseUrl + "/{CompanyId}";
-        public const string Update = BaseUrl + "/{CompanyId}";
+        public const string Update   = BaseUrl + "/{CompanyId}";
 
     }
     public static class CategoriesRoutes
     {
-        public const string BaseUrl = "/Category";
-        public const string Delete = BaseUrl + "/{CategoryId}";
+        public const string BaseUrl  = "/Category";
+        public const string Delete   = BaseUrl + "/{CategoryId}";
         public const string ReadById = BaseUrl + "/{CategoryId}";
-        public const string Update = BaseUrl + "/{CategoryId}";
+        public const string Update   = BaseUrl + "/{CategoryId}";
 
     }
     
     public static class MasterProductRoutes
     {
-        public const string BaseUrl = "/MasterProduct";
-        public const string Delete = BaseUrl + "/{MasterProductId}";
+        public const string BaseUrl  = "/MasterProduct";
+        public const string Delete   = BaseUrl + "/{MasterProductId}";
         public const string ReadById = BaseUrl + "/{MasterProductId}";
-        public const string Update = BaseUrl + "/{MasterProductId}";
+        public const string Update   = BaseUrl + "/{MasterProductId}";
 
         // category
-        public const string ReadByCategoryId = CategoriesRoutes.ReadById + BaseUrl;
-        public const string ReadSingleByCategoryId = CategoriesRoutes.ReadById + ReadById;
+        public const string ReadByCategoryId        = CategoriesRoutes.ReadById + BaseUrl;
+        public const string ReadSingleByCategoryId  = CategoriesRoutes.ReadById + ReadById;
         public const string UpdateProductCategoryId = CategoriesRoutes.BaseUrl + ReadById;
     }
     
     public static class VariantTypeRoutes
     {
-        public const string BaseUrl = "/VariantType";
-        public const string Delete = BaseUrl + "/{VariantTypeId}";
+        public const string BaseUrl  = "/VariantType";
+        public const string Delete   = BaseUrl + "/{VariantTypeId}";
         public const string ReadById = BaseUrl + "/{VariantTypeId}";
-        public const string Update = BaseUrl + "/{VariantTypeId}";
+        public const string Update   = BaseUrl + "/{VariantTypeId}";
 
     }
     
     public static class ProductRoutes
     {
-        public const string BaseUrl = "/Product";
-        public const string Delete = BaseUrl + "/{ProductId}";
+        public const string BaseUrl  = "/Product";
+        public const string Delete   = BaseUrl + "/{ProductId}";
         public const string ReadById = BaseUrl + "/{ProductId}";
-        public const string Update = BaseUrl + "/{ProductId}";
+        public const string Update   = BaseUrl + "/{ProductId}";
 
         public const string ReadByMasterProductId = MasterProductRoutes.ReadById + BaseUrl;
         public const string ReadProductByMasterProductId = MasterProductRoutes.ReadById + ReadById;
@@ -97,5 +97,33 @@ public static class Routes
         public const string Delete   = BaseUrl + "/{TransactionId}";
         public const string ReadById = BaseUrl + "/{TransactionId}";
         public const string Update   = BaseUrl + "/{TransactionId}";
+    }
+    
+    public static class UserRoutes
+    {
+        public const string BaseUrl   = "/User";
+        public const string Delete   = BaseUrl + "/{UserId}";
+        public const string ReadById = BaseUrl + "/{UserId}";
+        public const string Update   = BaseUrl + "/{UserId}";
+        
+        public const string Login       = BaseUrl + "/Login";
+        public const string Register    = BaseUrl + "/Register";
+        public const string CurrentUser = BaseUrl + "/CurrentUser";
+        public const string CheckUser   = BaseUrl + "/CheckUser/{Email}";       
+        
+
+    }
+    
+    public static class UserAddressRoutes
+    {
+        public const string BaseUrl   = "/Address";
+        public const string ReadById  = BaseUrl+ "/{AddressId}";
+        public const string Update    = ReadById;
+        public const string Delete    = ReadById;
+        
+        public const string ReadByUserId = UserRoutes.ReadById + BaseUrl;
+        public const string ReadByIdByUserId  = ReadByUserId + "/{AddressId}";
+        
+        public const string UpdateUserId = UserRoutes.BaseUrl + ReadById;
     }
 }

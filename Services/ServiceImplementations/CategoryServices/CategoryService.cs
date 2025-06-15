@@ -1,18 +1,18 @@
 using System.Net;
 using Core.Entities.Categories;
 using Core.Entities.Categories.Specifications;
-using Core.Entities.Companies;
+using Core.Exceptions;
 using Core.Interfaces.Factories;
 using Core.Interfaces.Services;
-using Services.Exceptions;
+using Infrastructure.Data;
 using Services.Mapping;
 using Shared.Contracts.Category;
 
 namespace Services.ServiceImplementations.CategoryServices;
 
-public class CategoryService<TRequest, TResponse>(IUnitOfWork unitOfWork) : IGenericServices<TRequest, TResponse,Guid>
+public class CategoryService<TRequest, TResponse>(IUnitOfWork<AppDbContext> unitOfWork) : IGenericServices<TRequest, TResponse,Guid>
 {
-    private readonly IUnitOfWork _unitOfWork = unitOfWork;
+    private readonly IUnitOfWork<AppDbContext> _unitOfWork = unitOfWork;
 
     public async ValueTask<TRequest> Create(TRequest contract)
     {

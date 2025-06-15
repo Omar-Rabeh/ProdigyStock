@@ -17,7 +17,7 @@ namespace Infrastructure.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "9.0.3")
+                .HasAnnotation("ProductVersion", "9.0.5")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -828,7 +828,7 @@ namespace Infrastructure.Migrations
 
                             b1.HasKey("WarehouseId");
 
-                            b1.ToTable("Warehouses");
+                            b1.ToTable("Warehouses", (string)null);
 
                             b1.WithOwner()
                                 .HasForeignKey("WarehouseId");

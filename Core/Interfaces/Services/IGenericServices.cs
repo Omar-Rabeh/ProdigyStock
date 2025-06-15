@@ -1,3 +1,5 @@
+using Core.Interfaces.Specifications;
+
 namespace Core.Interfaces.Services;
 
 public interface IGenericServices<TRequest,TResponse,Tkey>

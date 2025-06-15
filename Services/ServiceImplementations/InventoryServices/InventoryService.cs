@@ -5,18 +5,19 @@ using Core.Entities.Products;
 using Core.Entities.Products.Specifications;
 using Core.Entities.Warehouses;
 using Core.Entities.Warehouses.Specifications;
+using Core.Exceptions;
 using Core.Interfaces.Factories;
 using Core.Interfaces.Repositories;
 using Core.Interfaces.Services;
-using Services.Exceptions;
+using Infrastructure.Data;
 using Services.Mapping;
 using Shared.Contracts.Inventory;
 
 namespace Services.ServiceImplementations.InventoryServices;
 
-public class InventoryService(IUnitOfWork unitOfWork) : IGenericServices<InventoryOperationsContract ,InventoryContract,Guid>
+public class InventoryService(IUnitOfWork<AppDbContext> unitOfWork) : IGenericServices<InventoryOperationsContract ,InventoryContract,Guid>
 {
-    private readonly IUnitOfWork _unitOfWork  = unitOfWork;
+    private readonly IUnitOfWork<AppDbContext> _unitOfWork  = unitOfWork;
     public async ValueTask<InventoryOperationsContract> Create(InventoryOperationsContract contract)
     {
         var repository  = _unitOfWork.Repository<Inventory>();
