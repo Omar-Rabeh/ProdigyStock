@@ -24,12 +24,19 @@ public class AppIdentityDbContext : IdentityDbContext<AppUser>
        
        ConfigurationHelper.ApplyConfigurationsForIdentity(modelBuilder); 
        ConfigurationHelper.SetDeleteBehavior(modelBuilder, DeleteBehavior.Restrict);
-
+       
+       
+       
+     //  modelBuilder.Entity<ITenantEntity>().HasQueryFilter(e => e.CompanyId == _companyProvider.GetCurrentCompanyId());
+       
+      // modelBuilder.Entity<AppUser>().HasQueryFilter(e => e.CompanyId == _companyProvider.GetCurrentCompanyId());
+      // modelBuilder.Entity<Address>().HasQueryFilter(e => e.CompanyId == _companyProvider.GetCurrentCompanyId());
     }
 
     /*
     public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {
+        
         var currentCompanyId = _companyProvider.GetCurrentCompanyId();
         if (string.IsNullOrEmpty(currentCompanyId))
         {
@@ -49,7 +56,6 @@ public class AppIdentityDbContext : IdentityDbContext<AppUser>
    
    public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
    {
-       // Console.WriteLine("SaveChangesAsync $$$$$$$$$$$$$$");
        var currentCompanyId = _companyProvider.GetCurrentCompanyId();
        if (string.IsNullOrEmpty(currentCompanyId))
        {
@@ -58,7 +64,7 @@ public class AppIdentityDbContext : IdentityDbContext<AppUser>
 
        foreach (var entry in ChangeTracker.Entries<ITenantEntity>().Where(e => e.State == EntityState.Added))
        {
-           entry.Entity.CompanyId = "BRA"; //currentCompanyId;
+           entry.Entity.CompanyId =  currentCompanyId;
        }
 
        return await base.SaveChangesAsync(cancellationToken);

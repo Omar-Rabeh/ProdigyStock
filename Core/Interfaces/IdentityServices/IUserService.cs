@@ -11,4 +11,6 @@ public interface IUserService
     Task<UserContract> Register(RegisterOperationsContract parm);
     Task<UserContract> GetCurrentUser(string email, HttpRequest request);
     Task<bool> CheckEmailExistAsyns(string email);
+    Task Edit(string userId , RegisterOperationsContract parm);
+    public Task DeleteUser(string userId);
 }
